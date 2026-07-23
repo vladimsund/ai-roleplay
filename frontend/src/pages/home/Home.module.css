@@ -1,0 +1,9 @@
+.container {
+  padding: 50px 40px;
+}
+
+.characters {
+  display: flex;
+  flex-direction: row;
+  gap: 60px;
+}

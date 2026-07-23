@@ -1,0 +1,46 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  background-color: white;
+  padding: 50px;
+  width: 100%;
+  max-width: 800px;
+  border-radius: 30px;
+}
+
+.titles {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.bottom {
+  display: flex;
+  flex-direction: column;
+  margin-top: 40px;
+  gap: 40px;
+}
+
+.inputPrompt,
+.inputCharacter {
+  height: 40px;
+  font-size: 26px;
+}
+
+.nameCharacter,
+.cancel,
+.namePrompt,
+.save {
+  font-size: 26px;
+}

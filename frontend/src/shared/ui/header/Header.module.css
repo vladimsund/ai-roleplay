@@ -1,0 +1,13 @@
+.container {
+  height: 140px;
+  background-color: #3E3E3E;
+  display: flex;
+  align-items: center;
+}
+
+.image {
+  box-sizing: border-box;
+  object-fit: contain;
+  display: block;
+  margin-left: 38px;
+}
