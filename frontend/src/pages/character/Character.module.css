@@ -1,0 +1,27 @@
+.inputContainer {
+  display: flex;
+  height: 120px;
+  position: fixed;
+  bottom: 20px;
+  left: 60px;
+  right: 60px; 
+}
+
+.textInput {
+  height: 100%;
+  flex-grow: 1;
+  background-color: #3E3E3E;
+  color: #FFFFFF;
+  border: none;
+  box-sizing: border-box;
+  font-size: 26px;
+}
+
+.button {
+  height: 100%;
+  width: 80px;
+  flex-shrink: 0;
+  background-color: #FFFFFF;
+  border: black 2px solid;
+  box-sizing: border-box;
+}

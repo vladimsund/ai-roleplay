@@ -9,8 +9,8 @@ export function Home() {
   return (
     <div className={styles.container}>
       <div className={styles.characters}>
-        {characters.map((name) => (
-          <CharacterCard key={name} name={name} />
+        {characters.map((ch) => (
+          <CharacterCard key={ch.id} id={ch.id} name={ch.name} />
         ))}
         <AddCharacterModal onSave={addCharacter} />
       </div>
