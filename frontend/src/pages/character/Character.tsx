@@ -2,23 +2,29 @@ import { useState } from "react";
 import { useParams } from "react-router-dom";
 
 import { Button, Input } from "@/shared";
-import { ChatMessage, useCharacter, generateLLMResponse } from "@/entities";
+import {
+  ChatMessage,
+  CharacterCard,
+  useCharacter,
+  useChat,
+  generateLLMResponse,
+} from "@/entities";
 
 import styles from "./Character.module.css";
 
-interface ChatMessage {
-  id: number;
-  question: string;
-  answer: string;
-}
-
 export function Character() {
-  const [questionAnswer, setQuestionAnswer] = useState<ChatMessage[]>([]);
   const [question, setQuestion] = useState("");
 
   const { id } = useParams<{ id: string }>();
   const { characters } = useCharacter();
   const character = characters.find((ch) => ch.id === Number(id));
+
+  const { chat, addChat } = useChat();
+
+  const messagesCharacter =
+    chat.filter((ch) => ch.characterId === character?.id) ?? [];
+
+  const [isLoadingAnswer, setIsLoadingAnswer] = useState(false);
 
   function handleSetMessage(e: React.ChangeEvent<HTMLInputElement>) {
     setQuestion(e.target.value);
@@ -28,39 +34,44 @@ export function Character() {
     return `
         Ты персонаж ${character?.name}
         с таким описанием ${character?.prompt}
-        ответь на вопрос ${question}
+        ответь на вопрос пользователя ${question}
     `;
   }
 
   async function handleClick() {
+    setIsLoadingAnswer(true);
+
     const answer = await generateLLMResponse(makePrompt(question));
-
-    setQuestionAnswer((prev) => {
-      const nextId = prev.length > 0 ? prev[prev.length - 1].id + 1 : 1;
-
-      return [...prev, { id: nextId, question, answer }];
-    });
-
+    addChat(question, answer, character!.id);
     setQuestion("");
+
+    setIsLoadingAnswer(false);
   }
 
   return (
     <div>
-      <div>{character?.name}</div>
-      {questionAnswer.map((item) => (
-        <ChatMessage
-          answer={item.answer}
-          question={item.question}
-          key={item.id}
-        />
-      ))}
+      <div className={styles.messages}>
+        <CharacterCard name={character!.name} />
+        {messagesCharacter.map((item) => (
+          <ChatMessage
+            answer={item.answer}
+            question={item.question}
+            key={item.id}
+          />
+        ))}
+      </div>
       <div className={styles.inputContainer}>
         <Input
           value={question}
           onChange={handleSetMessage}
           className={styles.textInput}
         />
-        <Button text=">>" onClick={handleClick} className={styles.button} />
+        <Button
+          text={isLoadingAnswer ? "..." : ">>"}
+          onClick={handleClick}
+          className={styles.button}
+          disabled={isLoadingAnswer}
+        />
       </div>
     </div>
   );

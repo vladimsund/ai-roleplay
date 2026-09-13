@@ -1,8 +1,6 @@
 import { client } from "@/shared";
 
-interface LLMResponse {
-  response: string;
-}
+import type { LLMResponse } from "./types";
 
 export const generateLLMResponse = async (prompt: string): Promise<string> => {
   try {

@@ -8,7 +8,7 @@ interface ChatMessageProps {
 export function ChatMessage({ question, answer }: ChatMessageProps) {
   return (
     <div className={styles.container}>
-      <div className={styles.quesiton}>{question}</div>
+      <div className={styles.question}>{question}</div>
       <div className={styles.answer}>{answer}</div>
     </div>
   );

@@ -1,10 +1,6 @@
 import { useState } from "react";
 
-interface Character {
-  id: number;
-  name: string;
-  prompt: string;
-}
+import type { Character } from "./types";
 
 let globalCharacters: Character[] = [];
 
