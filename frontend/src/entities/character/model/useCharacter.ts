@@ -1,4 +1,3 @@
-import { Character } from "@/pages";
 import { useState } from "react";
 
 interface Character {
@@ -7,15 +6,20 @@ interface Character {
   prompt: string;
 }
 
+let globalCharacters: Character[] = [];
+
 export function useCharacter() {
-  const [characters, setCharacters] = useState<Character[]>([]);
+  const [characters, setCharacters] = useState<Character[]>(globalCharacters);
 
   function addCharacter(name: string, prompt: string) {
-    setCharacters((prev) => {
-      const nextId = prev.length > 0 ? prev[prev.length - 1].id + 1 : 1;
+    const nextId =
+      globalCharacters.length > 0
+        ? globalCharacters[globalCharacters.length - 1].id + 1
+        : 1;
 
-      return [...prev, { id: nextId, name, prompt }];
-    });
+    globalCharacters = [...globalCharacters, { id: nextId, name, prompt }];
+
+    setCharacters(globalCharacters);
   }
 
   return {

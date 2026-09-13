@@ -67,7 +67,7 @@ export function CharacterFormModal({
           />
         </div>
         <div className={styles.bottom}>
-          <Text text="Введите промпт" className={styles.namePrompt} />
+          <Text text="Введите описание" className={styles.namePrompt} />
           <Input
             className={styles.inputPrompt}
             value={textPrompt}
